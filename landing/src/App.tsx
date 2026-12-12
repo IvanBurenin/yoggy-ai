@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useRef,
@@ -62,12 +63,14 @@ function useLanding(): LandingValue {
   return value
 }
 
+const LANG_STORAGE_KEY = 'yoggy-lang-choice'
+
 function detectLang(): Lang {
   if (typeof window === 'undefined') return 'en'
   const params = new URLSearchParams(window.location.search)
   let stored: string | null = null
   try {
-    stored = window.localStorage.getItem('yoggy-lang')
+    stored = window.localStorage.getItem(LANG_STORAGE_KEY)
   } catch {
     stored = null
   }
@@ -789,8 +792,17 @@ function Footer() {
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>(detectLang)
+  const [lang, setLangState] = useState<Lang>(detectLang)
   const c = CONTENT[lang]
+
+  const selectLang = useCallback((code: Lang) => {
+    setLangState(code)
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, code)
+    } catch {
+      // Storage can be unavailable in embedded webviews.
+    }
+  }, [])
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -801,11 +813,6 @@ export default function App() {
     setMeta('meta[property="og:locale"]', 'content', c.meta.ogLocale)
     setMeta('meta[name="twitter:title"]', 'content', c.meta.title)
     setMeta('meta[name="twitter:description"]', 'content', c.meta.description)
-    try {
-      window.localStorage.setItem('yoggy-lang', lang)
-    } catch {
-      // Storage can be unavailable in embedded webviews.
-    }
     const url = new URL(window.location.href)
     if (lang === 'en') url.searchParams.delete('lang')
     else url.searchParams.set('lang', lang)
@@ -813,7 +820,7 @@ export default function App() {
   }, [c, lang])
 
   return (
-    <LandingContext.Provider value={{ c, lang, setLang }}>
+    <LandingContext.Provider value={{ c, lang, setLang: selectLang }}>
       <Header />
       <main id="main">
         <Hero />
