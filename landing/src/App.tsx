@@ -65,18 +65,15 @@ function useLanding(): LandingValue {
 function detectLang(): Lang {
   if (typeof window === 'undefined') return 'en'
   const params = new URLSearchParams(window.location.search)
-  const telegram = (
-    window as unknown as {
-      Telegram?: { WebApp?: { initDataUnsafe?: { user?: { language_code?: string } } } }
-    }
-  ).Telegram?.WebApp?.initDataUnsafe?.user?.language_code
   let stored: string | null = null
   try {
     stored = window.localStorage.getItem('yoggy-lang')
   } catch {
     stored = null
   }
-  const candidates = [params.get('lang'), stored, telegram, navigator.language]
+  // English is the default for every new visitor. Only an explicit URL
+  // parameter or a language the visitor picked earlier overrides it.
+  const candidates = [params.get('lang'), stored]
   for (const value of candidates) {
     if (!value) continue
     const base = value.toLowerCase().replace('_', '-').split('-')[0]
