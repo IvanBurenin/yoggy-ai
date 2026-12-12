@@ -14,14 +14,12 @@ import {
   CalendarDays,
   Check,
   ChevronDown,
-  Flame,
   Github,
   Globe,
   Heart,
   Leaf,
   Moon,
   Send,
-  Sparkles,
   SquarePlay,
   Sun,
   Wind,
@@ -397,25 +395,22 @@ function Hero() {
           </Reveal>
         </div>
 
-        <Reveal className="hero-visual" delay={120}>
-          <div className="hero-halo" aria-hidden="true" />
-          <div className="float float-checkin">
-            <span className="float-label">{c.hero.floatLabel}</span>
-            <strong>{c.hero.floatTitle}</strong>
-            <span className="float-sub">{c.hero.floatSub}</span>
-          </div>
-          <div className="float float-streak">
-            <Flame size={16} aria-hidden="true" />
-            <span>{c.hero.streak}</span>
-          </div>
-          <div className="float float-badge" aria-hidden="true">
-            <Sparkles size={18} />
-          </div>
-          <Phone
-            screen="today"
-            alt={`Yoggy ${c.screens.items[0].label}`}
-            className="hero-phone"
-          />
+        <Reveal className="hero-art" delay={120}>
+          <svg
+            className="hero-circles"
+            viewBox="0 0 520 520"
+            role="presentation"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle className="hero-ring hero-ring-outer" cx="260" cy="260" r="250" />
+            <circle className="hero-ring" cx="260" cy="260" r="202" />
+            <circle className="hero-ring hero-ring-dashed" cx="260" cy="260" r="154" />
+            <circle className="hero-ring hero-ring-inner" cx="260" cy="260" r="106" />
+            <circle className="hero-ring-dot" cx="260" cy="10" r="4" />
+            <circle className="hero-ring-dot" cx="510" cy="260" r="4" />
+            <circle className="hero-ring-dot" cx="260" cy="510" r="4" />
+          </svg>
         </Reveal>
       </div>
     </section>

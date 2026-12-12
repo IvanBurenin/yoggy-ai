@@ -376,9 +376,59 @@ a {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 0.85fr 1.15fr;
   align-items: center;
   gap: clamp(36px, 6vw, 84px);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 660px;
+  justify-self: end;
+}
+
+.hero-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0;
+}
+
+.hero-circles {
+  width: min(520px, 100%);
+  height: auto;
+  overflow: visible;
+}
+
+.hero-ring {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-ring-outer {
+  stroke: color-mix(in srgb, var(--purple) 28%, transparent);
+}
+
+.hero-ring-dashed {
+  stroke: color-mix(in srgb, var(--green) 42%, transparent);
+  stroke-dasharray: 2 12;
+  stroke-linecap: round;
+}
+
+.hero-ring-inner {
+  stroke: color-mix(in srgb, var(--purple) 52%, transparent);
+}
+
+.hero-ring-dot {
+  fill: none;
+  stroke: var(--purple-ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
 }
 
 .eyebrow {
@@ -1269,6 +1319,14 @@ a {
 
   .hero-copy {
     max-width: 720px;
+    justify-self: stretch;
+  }
+
+  .hero-art {
+    order: 2;
+    width: min(360px, 82vw);
+    margin: 8px auto 0;
+    padding: 0;
   }
 
   .hero-visual {
